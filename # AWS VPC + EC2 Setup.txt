@@ -1,0 +1,23 @@
+# AWS VPC + EC2 Setup
+
+## Task
+- Create a VPC with Internet Gateway
+- Public subnet (256 IPs)
+- Private subnet (256 IPs)
+- Route tables with IGW
+- Launch Linux EC2 in public subnet
+
+## Steps
+1. Created VPC (10.0.0.0/16)
+2. Attached Internet Gateway
+3. Created subnets:
+   - Public: 10.0.1.0/24
+   - Private: 10.0.2.0/24
+4. Configured route tables:
+   - Public RT → IGW
+   - Private RT → no IGW
+5. Launched EC2 (Amazon Linux 2023, t2.micro) in public subnet
+6. Connected via EC2 Instance Connect
+7. Verified with:
+   - `uname -a`
+   - `ping google.com`
